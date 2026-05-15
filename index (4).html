@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Splitr - Expense Splitter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div style="font-size:28px">💸</div>
+    <div>
+      <h1>Splitr</h1>
+      <span>Split expenses with friends easily</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('members')">👥 Members</button>
+    <button class="tab" onclick="showTab('expenses')">🧾 Expenses</button>
+    <button class="tab" onclick="showTab('balances')">⚖️ Balances</button>
+    <button class="tab" onclick="showTab('settle')">✅ Settle Up</button>
+  </div>
+
+  <div id="tab-members" class="tab-content active">
+    <div class="card">
+      <h2>👥 Add Members</h2>
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Name</label>
+          <input type="text" id="member-name" placeholder="e.g. Mannat" onkeydown="if(event.key==='Enter') addMember()" />
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn btn-primary btn-full" onclick="addMember()">Add Member</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div id="member-list-display">
+        <div class="empty">
+          <div style="font-size:36px">👤</div>
+          <p>No members yet. Add some above!</p>
+        </div>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-value" id="stat-members">0</div>
+        <div class="stat-label">Members</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-expenses">0</div>
+        <div class="stat-label">Expenses</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-total">₹0</div>
+        <div class="stat-label">Total Spent</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-expenses" class="tab-content">
+    <div class="card">
+      <h2>➕ Add Expense</h2>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" id="exp-desc" placeholder="e.g. Dinner at restaurant" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Amount (₹)</label>
+          <input type="number" id="exp-amount" placeholder="0.00" min="0" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="exp-category">
+            <option value="food">🍕 Food</option>
+            <option value="transport">🚕 Transport</option>
+            <option value="accommodation">🏨 Accommodation</option>
+            <option value="entertainment">🎉 Entertainment</option>
+            <option value="other">📦 Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Paid By</label>
+        <select id="exp-payer">
+          <option value="">-- Select who paid --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Split Among</label>
+        <div class="checkbox-group" id="split-checkboxes">
+          <span class="text-muted">Add members first</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="addExpense()">Add Expense</button>
+    </div>
+    <div class="card">
+      <h2>🧾 All Expenses</h2>
+      <div id="expense-list-display">
+        <div class="empty">
+          <div style="font-size:36px">🧾</div>
+          <p>No expenses yet. Add one above!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-balances" class="tab-content">
+    <div class="balance-grid" id="balance-cards">
+      <div class="card" style="grid-column:1/-1">
+        <div class="empty">
+          <div style="font-size:36px">⚖️</div>
+          <p>Add members and expenses to see balances.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📊 Expense Breakdown</h2>
+      <div id="breakdown-list">
+        <div class="empty">
+          <p>No expenses to show.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-settle" class="tab-content">
+    <div class="card">
+      <h2>✅ Who Pays Whom</h2>
+      <p class="text-muted" style="margin-bottom:16px">Minimum payments needed to settle all debts.</p>
+      <div id="settle-list">
+        <div class="empty">
+          <div style="font-size:36px">🎉</div>
+          <p>Everyone is settled up!</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>⚠️ Reset</h2>
+      <p class="text-muted" style="margin-bottom:12px">Clear all members and expenses. This cannot be undone.</p>
+      <button class="btn btn-danger" onclick="resetAll()">Reset Everything</button>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
